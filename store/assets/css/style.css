@@ -1,0 +1,652 @@
+/* /cloudrx/store_admin/assets/css/style.css */
+
+/* --- NEW: Full Height Layout --- */
+html {
+    height: 100%;
+}
+
+/* --- Blue & Pink Theme Variables --- */
+:root {
+    --primary-blue: #003892;       /* Blue from login page */
+    --primary-blue-dark: #2563eb;  /* Darker blue from login page hover */
+    --accent-pink: #e83e8c;        /* A stylish pink for accents and secondary actions */
+    --accent-pink-dark: #d8357f;
+    --light-bg: #eef2ff;           /* A very light blue for the body background */
+    --text-color: #343a40;
+    --navbar-bg: #ffffff;
+    --card-header-bg: var(--primary-blue); /* Changed from green */
+    --card-bg: #ffffff;
+    --border-color: #dee2e6;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* --- NEW: Flexbox properties for sticky footer --- */
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* --- NEW: Class to make content grow --- */
+.content-wrapper {
+    flex-grow: 1;
+}
+
+
+/* --- Navbar Styling --- */
+.navbar {
+    background-color: var(--navbar-bg) !important;
+    border-bottom: 3px solid var(--primary-blue); /* Changed from green */
+}
+
+.store-logo {
+    height: 40px;
+    width: auto;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+/* --- Login Page Styling (Separate Theme) --- */
+.login-container {
+    max-width: 450px;
+    margin: 80px auto;
+    padding: 2.5rem;
+    background: var(--card-bg);
+    border-radius: 15px;
+    border-top: 5px solid var(--primary-blue); /* Changed from green */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Card Styling --- */
+.card {
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    width: auto;
+}
+
+.card-header {
+    background-color: var(--card-header-bg);
+    color: white;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* --- Button Styling --- */
+.btn-primary {
+    background-color: var(--primary-blue); /* Changed from green */
+    border-color: var(--primary-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-blue-dark); /* Changed from green */
+    border-color: var(--primary-blue-dark);
+}
+
+.btn-secondary {
+    background-color: var(--accent-pink);
+    border-color: var(--accent-pink);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-pink-dark);
+    border-color: var(--accent-pink-dark);
+}
+
+.btn-info {
+    background-color: #ff8dd7;
+    border-color: #ff5ec7;
+}
+
+/* --- Badge Styling --- */
+.badge.bg-success {
+    background-color: var(--primary-blue) !important; /* Changed from green */
+}
+
+.badge.bg-danger {
+    background-color: var(--accent-pink) !important;
+}
+
+/* --- Form Control Styling --- */
+.form-control:focus {
+    border-color: var(--primary-blue); /* Changed from green */
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25); /* Changed from green */
+}
+
+/* --- Link Styling --- */
+a {
+    color: var(--primary-blue); /* Changed from green */
+}
+
+a:hover {
+    color: var(--primary-blue-dark); /* Changed from green */
+}
+
+.nav-link.text-danger {
+    color: var(--accent-pink) !important;
+}
+.nav-link.text-danger:hover {
+    color: var(--accent-pink-dark) !important;
+}
+
+.table th, .table td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.purchase-entry-card {
+    width: 95%;
+    max-width: 20000px;
+}
+
+/* --- Separate Login Page Theme --- */
+/* This section is kept separate to allow the login page to have a different look */
+.login-body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f9;
+    overflow: hidden;
+}
+
+.login-form-container {
+    max-width: 400px;
+    width: 100%;
+    padding: 2rem;
+}
+
+.login-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #1e3a8a;
+    margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group .input-group {
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group .input-group:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.form-group .form-control {
+    border: none;
+    box-shadow: none;
+    height: 48px;
+    padding-left: 0.5rem;
+}
+
+.form-group .input-group-text {
+    background-color: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+.password-toggle-icon {
+    cursor: pointer;
+}
+
+.forgot-password-link {
+    text-decoration: none;
+    color: #3b82f6;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.forgot-password-link:hover {
+    color: #1e3a8a;
+}
+
+.login-btn {
+    background-color: #3b82f6;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.login-btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.illustration-bg {
+    background-color: #e0e7ff;
+    position: relative;
+    overflow: hidden;
+}
+
+.illustration-bg::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 120%;
+    height: 140%;
+    background-color: #f0f4f9;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.illustration-img {
+    position: relative;
+    z-index: 2;
+    max-width: 90%;
+}
+
+@media (max-width: 991.98px) {
+    .login-body {
+        overflow: auto;
+    }
+    .login-form-container {
+        padding: 1rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+    .illustration-bg {
+        display: none;
+    }
+    // .row {
+    //     background-color: #f0f4f9;
+    // }
+}
+
+
+/* /cloudrx/store_admin/assets/css/style.css */
+
+#puzzle-container {
+    position: relative;
+    width: 300px;
+    height: 150px;
+    border: 1px solid #ccc;
+}
+#puzzle-background, #puzzle-piece, #puzzle-slot {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    /* background-image is now removed */
+    background-size: 300px 150px;
+}
+#puzzle-background {
+    width: 100%;
+    height: 100%;
+    /* background-image is now removed */
+    background-position: 0 0;
+}
+#puzzle-piece {
+    top: 50px; /* Will be randomized by JS */
+    left: 0;
+    cursor: grab;
+    border: 1px solid #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+#puzzle-slot {
+    top: 50px; /* Will be randomized by JS */
+    left: 200px; /* Target position */
+    background-color: rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+#expiryWarningModal .modal-header {
+    background-color: var(--accent-pink) !important; /* Use a strong color for warnings */
+    color: white;
+}
+#expiryWarningModal .btn-close {
+    filter: invert(1); /* Makes the close button white for dark backgrounds */
+}
+#expiryWarningModal .form-check-input:checked {
+    background-color: var(--accent-pink);
+    border-color: var(--accent-pink);
+}
+#expiryWarningModal .form-check-label {
+    color: var(--text-color); /* Ensure text is readable */
+}
+#expiryWarningModal .btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+/* /cloudrx/store_admin/assets/css/style.css */
+
+/* --- NEW: Full Height Layout --- */
+html {
+    height: 100%;
+}
+
+/* --- Blue & Pink Theme Variables --- */
+:root {
+    --primary-blue: #003892;       /* Blue from login page */
+    --primary-blue-dark: #2563eb;  /* Darker blue from login page hover */
+    --accent-pink: #e83e8c;        /* A stylish pink for accents and secondary actions */
+    --accent-pink-dark: #d8357f;
+    --light-bg: #eef2ff;           /* A very light blue for the body background */
+    --text-color: #343a40;
+    --navbar-bg: #ffffff;
+    --card-header-bg: var(--primary-blue); /* Changed from green */
+    --card-bg: #ffffff;
+    --border-color: #dee2e6;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* --- NEW: Flexbox properties for sticky footer --- */
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* --- NEW: Class to make content grow --- */
+.content-wrapper {
+    flex-grow: 1;
+}
+
+
+/* --- Navbar Styling --- */
+.navbar {
+    background-color: var(--navbar-bg) !important;
+    border-bottom: 3px solid var(--primary-blue); /* Changed from green */
+}
+
+.store-logo {
+    height: 40px;
+    width: auto;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+/* --- Login Page Styling (Separate Theme) --- */
+.login-container {
+    max-width: 450px;
+    margin: 80px auto;
+    padding: 2.5rem;
+    background: var(--card-bg);
+    border-radius: 15px;
+    border-top: 5px solid var(--primary-blue); /* Changed from green */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Card Styling --- */
+.card {
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    width: auto;
+}
+
+.card-header {
+    background-color: var(--card-header-bg);
+    color: white;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* --- Button Styling --- */
+.btn-primary {
+    background-color: var(--primary-blue); /* Changed from green */
+    border-color: var(--primary-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-blue-dark); /* Changed from green */
+    border-color: var(--primary-blue-dark);
+}
+
+.btn-secondary {
+    background-color: var(--accent-pink);
+    border-color: var(--accent-pink);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-pink-dark);
+    border-color: var(--accent-pink-dark);
+}
+
+.btn-info {
+    background-color: #ff8dd7;
+    border-color: #ff5ec7;
+}
+
+/* --- Badge Styling --- */
+.badge.bg-success {
+    background-color: var(--primary-blue) !important; /* Changed from green */
+}
+
+.badge.bg-danger {
+    background-color: var(--accent-pink) !important;
+}
+
+/* --- Form Control Styling --- */
+.form-control:focus {
+    border-color: var(--primary-blue); /* Changed from green */
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25); /* Changed from green */
+}
+
+/* --- Link Styling --- */
+a {
+    color: var(--primary-blue); /* Changed from green */
+}
+
+a:hover {
+    color: var(--primary-blue-dark); /* Changed from green */
+}
+
+.nav-link.text-danger {
+    color: var(--accent-pink) !important;
+}
+.nav-link.text-danger:hover {
+    color: var(--accent-pink-dark) !important;
+}
+
+.table th, .table td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.purchase-entry-card {
+    width: 95%;
+    max-width: 20000px;
+}
+
+/* --- Separate Login Page Theme --- */
+/* This section is kept separate to allow the login page to have a different look */
+.login-body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f9;
+    overflow: hidden;
+}
+
+.login-form-container {
+    max-width: 400px;
+    width: 100%;
+    padding: 2rem;
+}
+
+.login-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #1e3a8a;
+    margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group .input-group {
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group .input-group:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.form-group .form-control {
+    border: none;
+    box-shadow: none;
+    height: 48px;
+    padding-left: 0.5rem;
+}
+
+.form-group .input-group-text {
+    background-color: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+.password-toggle-icon {
+    cursor: pointer;
+}
+
+.forgot-password-link {
+    text-decoration: none;
+    color: #3b82f6;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.forgot-password-link:hover {
+    color: #1e3a8a;
+}
+
+.login-btn {
+    background-color: #3b82f6;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.login-btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.illustration-bg {
+    background-color: #e0e7ff;
+    position: relative;
+    overflow: hidden;
+}
+
+.illustration-bg::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -60%;
+    width: 120%;
+    height: 140%;
+    background-color: #f0f4f9;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.illustration-img {
+    position: relative;
+    z-index: 2;
+    max-width: 90%;
+}
+
+@media (max-width: 991.98px) {
+    .login-body {
+        overflow: auto;
+    }
+    .login-form-container {
+        padding: 1rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+    .illustration-bg {
+        display: none;
+    }
+    // .row {
+    //     background-color: #f0f4f9;
+    // }
+}
+
+
+/* /cloudrx/store_admin/assets/css/style.css */
+
+#puzzle-container {
+    position: relative;
+    width: 300px;
+    height: 150px;
+    border: 1px solid #ccc;
+}
+#puzzle-background, #puzzle-piece, #puzzle-slot {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    /* background-image is now removed */
+    background-size: 300px 150px;
+}
+#puzzle-background {
+    width: 100%;
+    height: 100%;
+    /* background-image is now removed */
+    background-position: 0 0;
+}
+#puzzle-piece {
+    top: 50px; /* Will be randomized by JS */
+    left: 0;
+    cursor: grab;
+    border: 1px solid #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+#puzzle-slot {
+    top: 50px; /* Will be randomized by JS */
+    left: 200px; /* Target position */
+    background-color: rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+#expiryWarningModal .modal-header {
+    background-color: var(--accent-pink) !important; /* Use a strong color for warnings */
+    color: white;
+}
+#expiryWarningModal .btn-close {
+    filter: invert(1); /* Makes the close button white for dark backgrounds */
+}
+#expiryWarningModal .form-check-input:checked {
+    background-color: var(--accent-pink);
+    border-color: var(--accent-pink);
+}
+#expiryWarningModal .form-check-label {
+    color: var(--text-color); /* Ensure text is readable */
+}
+#expiryWarningModal .btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+/* --- NEW: Dropdown Icon Alignment and Flip --- */
+.navbar .dropdown-toggle::after {
+    transition: transform 0.2s ease-in-out;
+}
+
+.navbar .dropdown .dropdown-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}

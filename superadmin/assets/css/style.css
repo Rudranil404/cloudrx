@@ -1,0 +1,424 @@
+ /*
+==================================================
+  Liquid Glass UI - Main Stylesheet
+  File: /superadmin/assets/css/style.css
+==================================================
+*/
+
+/* --------------------------------------------------
+  1. Main Layout & Animated Background
+--------------------------------------------------
+*/
+body {
+  /* A higher-contrast monochrome gradient background */
+  background: linear-gradient(270deg, #000000, #000000, #000000);
+  background-size: 800% 800%;
+  animation: gradient-animation 25s ease infinite;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #fff;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures body takes at least full viewport height */
+}
+
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.main-content-area {
+  padding-top: 100px; /* Adjust based on your header's final height */
+  flex-grow: 1; /* NEW: Allows main content to take up available space */
+  padding-bottom: 30px; /* Add some padding at the bottom for content separation */
+}
+
+/* --------------------------------------------------
+  2. Core Glass UI & Cursor Effects
+--------------------------------------------------
+*/
+
+/* --- Background Cursor Glow --- */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: var(--body-y, 50%);
+  left: var(--body-x, 50%);
+  width: 600px;
+  height: 600px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgb(255, 255, 255) 0%, transparent 10%);
+  pointer-events: none;
+}
+
+/* --- Core Glass Style for Reusability --- */
+.glass-ui {
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(55, 55, 55, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  position: relative;
+  /* overflow is not set to hidden to allow dropdowns to show */
+}
+
+/* --- Cursor-Following Reflection for Glass UI Elements --- */
+.glass-ui::before {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+  border-radius: inherit; /* Ensures reflection stays within parent's rounded corners */
+}
+
+/* Show the effect on hover */
+.glass-ui:hover::before {
+  opacity: 1;
+}
+
+/* --------------------------------------------------
+  3. Component-Specific Styles
+--------------------------------------------------
+*/
+
+/* --- Header & Navigation --- */
+.app-header {
+  position: sticky;
+  top: 1rem;
+  z-index: 1020;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  width: calc(100% - 2rem);
+  border-radius: 18px;
+}
+
+.app-header .navbar-collapse {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.app-header .navbar-nav {
+    flex-direction: row;
+}
+
+.app-header .navbar-brand,
+.app-header .navbar-nav .nav-link {
+  color: #ffffff;
+  padding: 0.5rem 0.8rem;
+  margin: 0 0.15rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+}
+
+.app-header .navbar-nav .nav-link:hover,
+.app-header .navbar-nav .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.app-header .dropdown-menu {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(55, 55, 55, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  z-index: 1021; /* Ensures dropdown appears on top of the header */
+}
+
+.app-header .dropdown-item {
+  color: #ffffff;
+}
+
+.app-header .dropdown-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.app-header .dropdown-divider {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* --- Main Content Area and Cards --- */
+.main-content-area {
+  padding-top: 40px;
+}
+
+.card {
+  border: none;
+  border-radius: 18px;
+  color: #ffffff;
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(55, 55, 55, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Cursor-Following Reflection for UI Elements --- */
+.glass-ui-header::before,
+.card::before {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+/* Show the effect on hover */
+.glass-ui-header:hover::before,
+.card:hover::before {
+  opacity: 1;
+}
+
+
+.form-control,
+.form-select {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* File Input Specifics */
+.form-control[type="file"]::-webkit-file-upload-button {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+.form-control[type="file"]::-webkit-file-upload-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Buttons */
+.btn {
+    backdrop-filter: blur(10px);
+    background: rgba(80, 80, 80, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: rgba(100, 100, 100, 0.6);
+    color: #fff;
+}
+
+/* --- Select2 Customization (for Target Dropdown) --- */
+.select2-container .select2-selection--multiple {
+    background: rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    color: #fff !important;
+    padding: 0.25rem !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 4px;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    color: #fff;
+    opacity: 0.7;
+}
+
+.select2-dropdown {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(45, 45, 45, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 10px !important;
+}
+
+.select2-search__field {
+    background: rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+}
+
+.select2-results__option {
+    color: #fff;
+}
+
+.select2-results__option--highlighted {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* --- Tables --- */
+.table {
+  color: #fff;
+  background-color: transparent;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    background-color: transparent !important;
+    color: #fff !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+.table > thead {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(70, 70, 70, 0.7);
+  color: #fff;
+}
+
+.table > thead > tr > th {
+    border-bottom-width: 2px !important;
+}
+
+
+.table > tbody > tr {
+  background: rgba(55, 55, 55, 0.25);
+  transition: background-color 0.3s ease;
+}
+
+.table-hover > tbody > tr:hover {
+  background: rgba(80, 80, 80, 0.6);
+  color: #fff;
+}
+.table-Target .btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+}    
+.table-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    height: 120px;
+    gap: 0.1rem;
+    align-items: center;
+}
+.table-actions .btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+
+/* --- Dropdown for form selects --- */
+.form-select option {
+  background: #333;
+  color: #fff;
+}
+
+/* --- NEW: Modal Styles --- */
+.modal-content.glass-ui {
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-content .list-group-item {
+  background-color: rgba(80, 80, 80, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.modal-backdrop {
+    background-color: rgba(0,0,0,0.5);
+}
+
+.glass-modal {
+    background: rgba(40, 40, 40, 0.65); /* Darker, more prominent glass */
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.glass-modal .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-modal .modal-body {
+    padding: 1.5rem;
+}
+
+.glass-modal .modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Make form elements inside the modal consistent with the glass theme */
+.glass-modal .form-label {
+    color: #e9ecef;
+}
+
+.glass-modal .form-control {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+.glass-modal .form-control:focus {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-color: #86b7fe; /* Bootstrap's default focus blue */
+}
+
+/* Style the close button to be visible on the dark background */
+.glass-modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(100%) brightness(200%); /* Makes it white */
+}
+
+
+footer {
+    /* Remove margin-top from footer if using flexbox, or adjust as needed */
+    margin-top: 0; /* Or keep a small margin if desired */
+    padding: 15px 0; /* Add padding for footer content */
+    background: rgba(55, 55, 55, 0.55); /* Optional: make footer match glass-ui style */
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Optional: add a top border */
+    
+}

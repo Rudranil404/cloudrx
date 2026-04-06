@@ -1,0 +1,4 @@
+item_name,generic_name,strength,barcode,shelf_location,category,type,leaf_id,pack_id,primary_dealer_id,hsn_code,sku,price,gst_percentage,stock_quantity,restriction_alert
+Paracetamol 500mg,Acetaminophen,500mg,1234567890123,A-12,General,Tablet,,1,1,30049099,PARA001,30.5,12,100,No specific alert
+Cough Syrup,Dextromethorphan HBr,100ml,0987654321098,B-05,General,Syrup,2,2,2,30049011,COUGH001,110,18,50,May cause drowsiness
+Vitamin C 1000mg,Ascorbic Acid,1000mg,1122334455667,D-01,Supplements,Tablet,3,,1,21069099,VITC001,50.0,5,200,None
